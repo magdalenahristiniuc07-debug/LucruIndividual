@@ -1,0 +1,417 @@
+/* ============ GENERAL ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    margin: 50px 0;
+    scroll-margin-top: 90px;
+}
+
+h1,
+h2,
+h3 {
+    color: #ffffff;
+}
+
+h2 {
+    border-left: 5px solid #555;
+    padding-left: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ============ HEADER + MENIU DROPDOWN ============ */
+header {
+    background-color: #000;
+    border-bottom: 2px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #777;
+}
+
+nav ul {
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 20px 18px;
+    color: #cfcfcf;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu a:hover {
+    background-color: #1f1f1f;
+    color: #fff;
+}
+
+.submenu a {
+    background-color: #151515;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 13px;
+    padding: 14px 18px;
+}
+
+.submenu a:hover {
+    background-color: #2b2b2b;
+    padding-left: 26px;
+}
+
+#burger,
+.burger {
+    display: none;
+}
+
+/* Ecran mare (> 900px): meniu orizontal, dropdown la hover */
+@media (min-width: 901px) {
+    .menu {
+        display: flex;
+    }
+
+    .drop {
+        position: relative;
+    }
+
+    .submenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 200px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .drop:hover .submenu,
+    .drop:focus-within .submenu {
+        display: block;
+    }
+}
+
+/* Ecran mediu (601-900px): meniu pe grilă, submeniuri vizibile */
+@media (min-width: 601px) and (max-width: 900px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu a {
+        padding: 12px 8px;
+    }
+
+    .submenu {
+        display: block;
+    }
+}
+
+/* Ecran mic (<= 600px): buton hamburger, meniu vertical */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 15px;
+    }
+
+    .logo {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .burger {
+        display: block;
+        background-color: #1f1f1f;
+        color: #fff;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid #444;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    #burger:checked~.menu {
+        display: block;
+    }
+
+    .submenu {
+        display: block;
+    }
+
+    .submenu a {
+        padding-left: 35px;
+    }
+}
+
+/* ============ HERO ============ */
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #9a9a9a;
+    font-size: 18px;
+}
+
+/* ============ TABEL SERVICII ============ */
+.preturi {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #111;
+}
+
+.preturi th,
+.preturi td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.preturi th {
+    background-color: #1c1c1c;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.preturi tr:hover td {
+    background-color: #1a1a1a;
+}
+
+/* ============ GALERIE ============ */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.galerie figure {
+    background-color: #141414;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+}
+
+.galerie img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    background-color: #1c1c1c;
+    filter: grayscale(100%);
+    transition: transform 0.4s, filter 0.4s;
+}
+
+.galerie figure:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+}
+
+.galerie figcaption {
+    padding: 10px;
+    text-align: center;
+    color: #bbb;
+    font-size: 14px;
+    background-color: #0f0f0f;
+}
+
+@media (max-width: 900px) {
+    .galerie {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .galerie {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============ FORMULAR ============ */
+form {
+    background-color: #111;
+    border: 1px solid #2a2a2a;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+form td {
+    padding: 10px;
+    vertical-align: top;
+}
+
+form td:first-child {
+    width: 35%;
+    color: #bbb;
+}
+
+form td label {
+    margin-right: 14px;
+    display: inline-block;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #1c1c1c;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 3px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #aaa;
+    background-color: #242424;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background-color: #2b2b2b;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 10px 25px;
+    margin-right: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+@media (max-width: 600px) {
+    form td {
+        display: block;
+        width: 100% !important;
+        padding: 5px 0;
+    }
+}
+
+/* ============ IFRAME ============ */
+iframe {
+    display: block;
+    border: 2px solid #333;
+    filter: grayscale(100%) invert(92%) contrast(90%);
+}
+
+/* ============ FOOTER + SPRITE ============ */
+footer {
+    background-color: #000;
+    border-top: 2px solid #333;
+    text-align: center;
+    padding: 25px 10px;
+    color: #777;
+}
+
+.social {
+    margin-bottom: 12px;
+}
+
+.sp {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    margin: 0 8px;
+    background-image: url("images/sprite.svg");
+    background-repeat: no-repeat;
+}
+
+.facebook {
+    background-position: 0 0;
+}
+
+.instagram {
+    background-position: -48px 0;
+}
+
+.youtube {
+    background-position: -96px 0;
+}
+
+.facebook:hover {
+    background-position: 0 -48px;
+}
+
+.instagram:hover {
+    background-position: -48px -48px;
+}
+
+.youtube:hover {
+    background-position: -96px -48px;
+}

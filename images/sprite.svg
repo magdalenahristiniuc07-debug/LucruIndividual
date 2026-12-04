@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="96" viewBox="0 0 144 96">
+    <!-- Rândul 1: normal (gri) -->
+    <circle cx="24"  cy="24" r="22" fill="#444"/>
+    <circle cx="72"  cy="24" r="22" fill="#444"/>
+    <circle cx="120" cy="24" r="22" fill="#444"/>
+    <g fill="#fff" font-family="Arial" font-weight="bold" text-anchor="middle">
+        <text x="24"  y="34" font-size="30">f</text>
+        <text x="72"  y="32" font-size="22">Ig</text>
+        <polygon points="113,14 113,34 130,24"/>
+    </g>
+    <!-- Rândul 2: hover (alb) -->
+    <circle cx="24"  cy="72" r="22" fill="#fff"/>
+    <circle cx="72"  cy="72" r="22" fill="#fff"/>
+    <circle cx="120" cy="72" r="22" fill="#fff"/>
+    <g fill="#000" font-family="Arial" font-weight="bold" text-anchor="middle">
+        <text x="24"  y="82" font-size="30">f</text>
+        <text x="72"  y="80" font-size="22">Ig</text>
+        <polygon points="113,62 113,82 130,72"/>
+    </g>
+</svg>

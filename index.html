@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Blade Barbershop</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <!-- ============ MENIU DROPDOWN ============ -->
+    <header>
+        <div class="logo">BLACK <span>BLADE</span></div>
+
+        <nav>
+            <input type="checkbox" id="burger">
+            <label for="burger" class="burger">&#9776; Meniu</label>
+
+            <ul class="menu">
+                <li><a href="#acasa">Acasă</a></li>
+                <li class="drop">
+                    <a href="#servicii">Servicii &#9662;</a>
+                    <ul class="submenu">
+                        <li><a href="#servicii">Tunsori</a></li>
+                        <li><a href="#servicii">Barbă</a></li>
+                        <li><a href="#servicii">Styling</a></li>
+                    </ul>
+                </li>
+                <li class="drop">
+                    <a href="#galerie">Despre noi &#9662;</a>
+                    <ul class="submenu">
+                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#locatie">Locația</a></li>
+                    </ul>
+                </li>
+                <li><a href="#feedback">Părerea ta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="acasa" class="hero">
+            <h1>Black Blade Barbershop</h1>
+            <p>Tunsori clasice, barbă îngrijită și atmosferă de încredere în centrul Chișinăului.</p>
+        </section>
+
+        <!-- ============ SERVICII ============ -->
+        <section id="servicii">
+            <h2>Serviciile noastre</h2>
+            <table class="preturi">
+                <tr>
+                    <th>Serviciu</th>
+                    <th>Durată</th>
+                    <th>Preț</th>
+                </tr>
+                <tr>
+                    <td>Tuns clasic</td>
+                    <td>40 min</td>
+                    <td>200 lei</td>
+                </tr>
+                <tr>
+                    <td>Fade</td>
+                    <td>50 min</td>
+                    <td>250 lei</td>
+                </tr>
+                <tr>
+                    <td>Aranjare barbă</td>
+                    <td>30 min</td>
+                    <td>150 lei</td>
+                </tr>
+                <tr>
+                    <td>Ras cu briciul</td>
+                    <td>30 min</td>
+                    <td>180 lei</td>
+                </tr>
+                <tr>
+                    <td>Tuns + barbă</td>
+                    <td>70 min</td>
+                    <td>330 lei</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ============ GALERIE ============ -->
+        <section id="galerie">
+            <h2>Galeria noastră</h2>
+            <div class="galerie">
+                <figure><img src="images/tunsClasic.jpg" alt="Tuns clasic">
+                    <figcaption>Tuns clasic</figcaption>
+                </figure>
+                <figure><img src="images/fade1.jpg" alt="Fade">
+                    <figcaption>Fade</figcaption>
+                </figure>
+                <figure><img src="images/barba.jpg" alt="Barbă">
+                    <figcaption>Aranjare barbă</figcaption>
+                </figure>
+                <figure><img src="images/ras1.jpg" alt="Ras cu briciul">
+                    <figcaption>Ras cu briciul</figcaption>
+                </figure>
+                <figure><img src="images/styling.jpg" alt="Styling">
+                    <figcaption>Styling</figcaption>
+                </figure>
+                <figure><img src="images/salon.jpg" alt="Salonul">
+                    <figcaption>Salonul nostru</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ FORMULAR / CHESTIONAR ============ -->
+        <section id="feedback">
+            <h2>Spune-ne părerea ta</h2>
+            <form action="#" method="post">
+                <table>
+                    <tr>
+                        <td><label for="nume">Nume *</label></td>
+                        <td><input type="text" id="nume" name="nume" required pattern="[A-Za-zĂÂÎȘȚăâîșțşţ\s\-]+"
+                                title="Doar litere"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="prenume">Prenume *</label></td>
+                        <td><input type="text" id="prenume" name="prenume" required pattern="[A-Za-zĂÂÎȘȚăâîșțşţ\s\-]+"
+                                title="Doar litere"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="email">E-mail *</label></td>
+                        <td><input type="email" id="email" name="email" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="data">Când te-ai tuns ultima dată? *</label></td>
+                        <td><input type="date" id="data" name="data" required></td>
+                    </tr>
+                    <tr>
+                        <td>Ce frizură îți place? *</td>
+                        <td>
+                            <label><input type="radio" name="frizura" value="clasic" required> Clasică</label>
+                            <label><input type="radio" name="frizura" value="fade"> Fade</label>
+                            <label><input type="radio" name="frizura" value="undercut"> Undercut</label>
+                            <label><input type="radio" name="frizura" value="altceva"> Altceva</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="sursa">Cum ai aflat despre noi? *</label></td>
+                        <td>
+                            <select id="sursa" name="sursa" required>
+                                <option value="">-- alege --</option>
+                                <option>Instagram</option>
+                                <option>Facebook</option>
+                                <option>Prieteni / recomandare</option>
+                                <option>Google</option>
+                                <option>Am trecut pe lângă salon</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ce servicii ai folosit?</td>
+                        <td>
+                            <label><input type="checkbox" name="serv" value="tuns"> Tuns</label>
+                            <label><input type="checkbox" name="serv" value="barba"> Barbă</label>
+                            <label><input type="checkbox" name="serv" value="ras"> Ras cu briciul</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="nota">Nota ta *</label></td>
+                        <td>
+                            <select id="nota" name="nota" required>
+                                <option value="">-- alege --</option>
+                                <option>5 - Excelent</option>
+                                <option>4 - Foarte bine</option>
+                                <option>3 - Bine</option>
+                                <option>2 - Slab</option>
+                                <option>1 - Foarte slab</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="recenzie">Lasă o recenzie</label></td>
+                        <td><textarea id="recenzie" name="recenzie" rows="5" maxlength="1000"
+                                placeholder="Maximum 1000 de simboluri"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><label><input type="checkbox" required> Sunt de acord cu prelucrarea datelor *</label></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <button type="submit">Trimite</button>
+                            <button type="reset">Șterge</button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </section>
+
+        <!-- ============ HARTA (IFRAME) ============ -->
+        <section id="locatie">
+            <h2>Unde ne găsiți</h2>
+            <iframe src="https://www.google.com/maps?q=Strada+Alexandru+cel+Bun,+Chisinau,+Moldova&output=embed"
+                width="100%" height="400" allowfullscreen loading="lazy" title="Harta locației"></iframe>
+        </section>
+
+    </main>
+
+    <!-- ============ IMAGINI SPRITE ============ -->
+    <footer>
+        <div class="social">
+            <a href="https://www.facebook.com" target="_blank" class="sp facebook" title="Facebook"></a>
+            <a href="https://www.instagram.com" target="_blank" class="sp instagram" title="Instagram"></a>
+            <a href="https://www.youtube.com" target="_blank" class="sp youtube" title="YouTube"></a>
+        </div>
+        <p>&copy; 2026 Black Blade Barbershop, Chișinău. Toate drepturile rezervate.</p>
+    </footer>
+
+</body>
+
+</html>
